@@ -19,7 +19,9 @@ export const events = [
   }
 ];
 
-export const videos = [];
+export const videos = [
+  { title: 'Ver video en YouTube', youtubeId: 'oq9FlLVh6yg' }
+];
 export const merchandise = [
   {
     title: 'Camiseta POC Eventos',
@@ -36,7 +38,7 @@ export const raffles = [
 ];
 
 export const socials = {
-  Instagram: '',
-  Facebook: '',
+  Instagram: 'https://www.instagram.com/lin_manuel/?hl=en',
+  Facebook: 'https://www.facebook.com/LittleShopNYC/',
   TikTok: ''
 };

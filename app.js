@@ -134,8 +134,12 @@ renderSupport('raffle-list', raffles, 'Rifa', 'Consultar participación',
 const socialItems = Object.entries(socials).map(([name, value]) => {
   const url = httpsUrl(value);
   const item = element('li');
-  const label = url ? name + ' ↗' : name + ' · Próximamente';
-  const control = element(url ? 'a' : 'span', '', label);
+  const control = element(url ? 'a' : 'div', 'social-card');
+  const logo = element('span', 'social-logo social-logo--' + name.toLowerCase());
+  logo.setAttribute('aria-hidden', 'true');
+  const status = element('span', 'social-status', url ? '↗' : 'Próximamente');
+  if (url) status.setAttribute('aria-hidden', 'true');
+  control.append(logo, element('span', 'social-name', name), status);
   if (url) externalLink(control, url);
   item.append(control);
   return item;
