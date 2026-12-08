@@ -1,8 +1,16 @@
 // Remove the example records before launch. Add only confirmed dates and links.
+const sweatshirt = {
+  title: 'Sudadera Loa Teatro',
+  description: 'Sudadera con el nombre de la compañía.',
+  image: './assets/loa-suadera.jpeg'
+};
+
+export const merchandise = [sweatshirt];
+
 export const events = [
   {
     title: 'Show sorpresa',
-    category: 'Espectáculo',
+    category: 'Teatro',
     poster: 'curtain',
     posterImage: 'https://images.squarespace-cdn.com/content/v1/565eff64e4b04e948f73ad71/1454194257762-0KSSTHMDCWDJPJVLY3AL/WEB.HEIGHTS.05+edit.jpg?format=1000w'
   },
@@ -18,23 +26,14 @@ export const events = [
     linkLabel: 'Ver evento en Facebook'
   },
   {
-    title: 'Venta de merch de Loa Teatro',
-    category: 'Mercancía',
+    title: 'Pronto...',
+    category: '',
     poster: 'stories',
-    linkLabel: 'Ver venta',
-    pending: 'Los detalles de la venta se anunciarán aquí.'
   }
 ];
 
 export const videos = [
   { title: 'Ver video en YouTube', youtubeId: 'legwGlunrrg' }
-];
-export const merchandise = [
-  {
-    title: 'Sudadera Loa Teatro',
-    description: 'Sudadera con el nombre de la compañía.',
-    image: './assets/loa-suadera.jpeg'
-  }
 ];
 export const raffles = [
   {

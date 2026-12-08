@@ -27,7 +27,7 @@ function externalLink(link, url) {
 
 const dialog = byId('details');
 const paymentDialog = byId('payment-dialog');
-const rafflePosterDialog = byId('raffle-poster-dialog');
+const imageDialog = byId('image-dialog');
 
 function detailButton(label, item, category, meta, linkLabel, pending) {
   const button = element('button', 'text-button', label);
@@ -125,7 +125,14 @@ if (upcoming.length) {
 }
 
 const activeRaffle = raffles.find((item) => !item.date || (item.endDate ?? item.date) >= todayKey);
-const featured = [...upcoming];
+const featured = upcoming.map((item) => item.product ? {
+  ...item,
+  title: item.product.title,
+  description: item.product.description,
+  posterImage: item.product.image,
+  meta: item.product.meta,
+  url: item.url ?? item.product.url
+} : item);
 if (activeRaffle) {
   featured.push({
     ...activeRaffle,
@@ -134,6 +141,15 @@ if (activeRaffle) {
     linkLabel: activeRaffle.linkLabel ?? 'Consultar participación',
     pending: activeRaffle.pending ?? 'La información para participar se anunciará aquí.'
   });
+}
+
+function showFullImage(title, src, alt) {
+  byId('image-dialog-title').textContent = title;
+  const image = byId('full-image');
+  image.src = src;
+  image.alt = alt;
+  imageDialog.showModal();
+  imageDialog.scrollTop = 0;
 }
 
 function rafflePosterButton(item, className, preview) {
@@ -148,11 +164,7 @@ function rafflePosterButton(item, className, preview) {
     button.append(image, element('span', 'raffle-poster-label', 'Ver cartel completo ↗'));
   }
   button.addEventListener('click', () => {
-    byId('raffle-poster-title').textContent = item.title;
-    const image = byId('raffle-poster-full');
-    image.src = item.posterImage;
-    image.alt = 'Cartel de la rifa ' + item.title;
-    rafflePosterDialog.showModal();
+    showFullImage(item.title, item.posterImage, 'Cartel de la rifa ' + item.title);
   });
   return button;
 }
@@ -200,7 +212,9 @@ if (featured.length) {
     );
     if (item.description) copy.append(element('p', 'featured-description', item.description));
     copy.append(details);
-    slide.append(copy, eventPoster(item));
+    const poster = eventPoster(item);
+    if (item.product) poster.classList.add('featured-product-photo');
+    slide.append(copy, poster);
     buttons.forEach((button, i) => {
       if (i === position) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
@@ -269,29 +283,26 @@ const videoFrames = videos.flatMap((item) => {
 });
 if (videoFrames.length) byId('video-list').replaceChildren(...videoFrames);
 
-function renderSupport(id, items, category, linkLabel, pending) {
-  if (!items.length) return;
-  byId(id).replaceChildren(...items.map((item) => {
-    const row = element('div', 'support-row');
-    const button = detailButton(item.title + ' ↗', item, category, item.meta, linkLabel, pending);
-    if (item.image) {
-      const image = element('img', 'merch-image');
-      image.src = item.image;
-      image.alt = item.title;
-      image.loading = 'lazy';
-      row.append(image);
-    }
-    row.append(button);
-    if (item.demo) row.append(element('small', '', 'Ejemplo'));
-    return row;
+if (merchandise.length) {
+  byId('merch-list').replaceChildren(...merchandise.map((item) => {
+    if (!item.image) return element('p', 'merch-product', item.title);
+    const button = element('button', 'merch-product merch-image-button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Ampliar foto de ' + item.title);
+    button.setAttribute('aria-haspopup', 'dialog');
+    const image = element('img', 'merch-image');
+    image.src = item.image;
+    image.alt = '';
+    image.loading = 'lazy';
+    button.append(image);
+    button.addEventListener('click', () => showFullImage(item.title, item.image, item.title));
+    return button;
   }));
 }
 
-renderSupport('merch-list', merchandise, 'Mercancía', 'Ver pedido',
-  'La información para hacer pedidos se anunciará aquí.');
 if (activeRaffle) {
   const card = byId('current-raffle');
-  card.replaceChildren(element('h4', 'raffle-name', activeRaffle.title));
+  card.replaceChildren(element('h4', 'support-item-name', activeRaffle.title));
   if (activeRaffle.description) card.append(element('p', '', activeRaffle.description));
   if (activeRaffle.posterImage) {
     card.append(rafflePosterButton(activeRaffle, 'raffle-poster-preview', true));

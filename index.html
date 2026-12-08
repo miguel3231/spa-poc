@@ -29,10 +29,7 @@
   <main id="contenido">
     <section class="hero" id="featured" aria-labelledby="hero-title" aria-roledescription="carrusel">
       <div class="wrap hero-inner">
-        <div class="featured-heading">
-          <h1 id="hero-title">Teatro con Causa</h1>
-          <a href="#cartelera">Ver cartelera <span aria-hidden="true">↓</span></a>
-        </div>
+        <h1 id="hero-title">Teatro con Causa</h1>
         <div class="carousel-viewport" id="carousel-slide" aria-live="off" aria-atomic="true">
           <p>Las próximas funciones se anunciarán aquí.</p>
         </div>
@@ -43,7 +40,7 @@
     <section class="agenda section" id="cartelera" aria-labelledby="agenda-title">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow"><span aria-hidden="true">✦</span> EN ESCENA</p><h2 id="agenda-title">CARTELERA</h2></div>
+          <h2 id="agenda-title">CARTELERA</h2>
           <p class="section-note" id="agenda-note" hidden>Programación de ejemplo</p>
         </div>
         <div class="event-grid" id="event-list"><p id="agenda-empty">Las próximas funciones se anunciarán aquí.</p></div>
@@ -64,18 +61,14 @@
 
     <section class="support section" aria-labelledby="support-title">
       <div class="wrap">
-        <div class="section-head"><div><h2 id="support-title">APOYA AL ELENCO</h2></div></div>
+        <div class="section-head"><h2 id="support-title">APOYA AL ELENCO</h2></div>
         <div class="support-grid">
           <article class="support-card" id="tienda" aria-labelledby="shop-title">
-            <div class="support-symbol" aria-hidden="true">✦</div>
             <h3 id="shop-title">Mercancía</h3>
-            <p>Llévate un recuerdo de Loa Teatro y apoya nuestras próximas producciones.</p>
             <div class="support-items" id="merch-list"><p>El catálogo estará disponible próximamente.</p></div>
           </article>
           <article class="support-card raffle" id="rifas" aria-labelledby="raffle-title">
-            <div class="support-symbol" aria-hidden="true">★</div>
             <h3 id="raffle-title">Rifas</h3>
-            <p>Consulta los premios, las fechas y cómo participar en los sorteos del elenco.</p>
             <div class="support-items" id="current-raffle"><p>Las próximas rifas se anunciarán aquí.</p></div>
             <div class="support-row"><button class="text-button" type="button" id="payment-button" aria-haspopup="dialog">Detalles de pago</button></div>
           </article>
@@ -93,8 +86,7 @@
     </section>
     <section class="social-section section" id="redes" aria-labelledby="social-title">
       <div class="wrap">
-        <p class="eyebrow"><span aria-hidden="true">✦</span> NUESTRAS REDES</p>
-        <h2 id="social-title">SIGUE LA FUNCIÓN.</h2>
+        <h2 id="social-title">SÍGUENOS</h2>
         <ul class="social-list" id="social-list">
           <li>Instagram</li><li>TikTok</li><li>Facebook</li>
         </ul>
@@ -102,7 +94,7 @@
     </section>
   </main>
   <footer class="footer">
-    <div class="wrap footer-bottom"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">✦</span> LOA TEATRO</a><a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a></div>
+    <div class="wrap footer-bottom"><a class="brand" href="#inicio">LOA TEATRO</a><a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a></div>
   </footer>
 
   <dialog id="details" aria-labelledby="detail-title">
@@ -114,10 +106,10 @@
     <p id="detail-status"></p>
     <a class="button primary" id="detail-link" target="_blank" rel="noopener noreferrer" hidden></a>
   </dialog>
-  <dialog id="raffle-poster-dialog" aria-labelledby="raffle-poster-title">
+  <dialog id="image-dialog" aria-labelledby="image-dialog-title">
     <form method="dialog"><button class="close" aria-label="Cerrar" autofocus>×</button></form>
-    <h2 id="raffle-poster-title"></h2>
-    <img class="raffle-poster-full" id="raffle-poster-full" alt="">
+    <h2 id="image-dialog-title"></h2>
+    <img id="full-image" alt="">
   </dialog>
   <dialog id="payment-dialog" aria-labelledby="payment-title">
     <form method="dialog"><button class="close" aria-label="Cerrar" autofocus>×</button></form>
