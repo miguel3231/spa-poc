@@ -27,21 +27,16 @@
     </div>
   </header>
   <main id="contenido">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="featured" aria-labelledby="hero-title" aria-roledescription="carrusel">
       <div class="wrap hero-inner">
-        <div class="stage" aria-hidden="true">
-          <div class="stage-opening">
-            <i class="beam"></i><i class="stage-floor"></i>
-            <img class="stage-logo" src="./assets/loa-logo.jpg" alt="" width="960" height="902">
-          </div>
-          <span class="stage-star">✦</span>
+        <div class="featured-heading">
+          <h1 id="hero-title">Teatro con Causa</h1>
+          <a href="#cartelera">Ver cartelera <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-copy">
-          <h1 id="hero-title">TEATRO<br><em>CON CAUSA</em></h1>
-          <p>Somos Loa Teatro. Hacemos teatro en comunidad y te invitamos a ser parte de la próxima función.</p>
-          <a class="button primary" href="#cartelera">Ver cartelera <span aria-hidden="true">↗</span></a>
+        <div class="carousel-viewport" id="carousel-slide" aria-live="off" aria-atomic="true">
+          <p>Las próximas funciones se anunciarán aquí.</p>
         </div>
-        <a class="hero-index" href="#cartelera"><span aria-hidden="true">↓</span> PRÓXIMAS FUNCIONES</a>
+        <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Elegir evento" hidden></div>
       </div>
     </section>
 
@@ -81,9 +76,19 @@
             <div class="support-symbol" aria-hidden="true">★</div>
             <h3 id="raffle-title">Rifas</h3>
             <p>Consulta los premios, las fechas y cómo participar en los sorteos del elenco.</p>
-            <div class="support-items" id="raffle-list"><p>Las próximas rifas se anunciarán aquí.</p></div>
+            <div class="support-items" id="current-raffle"><p>Las próximas rifas se anunciarán aquí.</p></div>
+            <div class="support-row"><button class="text-button" type="button" id="payment-button" aria-haspopup="dialog">Detalles de pago</button></div>
           </article>
         </div>
+      </div>
+    </section>
+    <section class="team-section section" id="elenco" aria-labelledby="team-title">
+      <div class="wrap team-grid">
+        <div>
+          <h2 id="team-title">Conoce a Loa</h2>
+          <p>Somos una compañía de teatro local. Hacemos teatro en comunidad y te invitamos a ser parte de la próxima función.</p>
+        </div>
+        <img class="team-photo" src="./assets/loa-team.jpeg" alt="El equipo de Loa Teatro" width="1511" height="901" loading="lazy">
       </div>
     </section>
     <section class="social-section section" id="redes" aria-labelledby="social-title">
@@ -108,6 +113,18 @@
     <p id="detail-description"></p>
     <p id="detail-status"></p>
     <a class="button primary" id="detail-link" target="_blank" rel="noopener noreferrer" hidden></a>
+  </dialog>
+  <dialog id="raffle-poster-dialog" aria-labelledby="raffle-poster-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar" autofocus>×</button></form>
+    <h2 id="raffle-poster-title"></h2>
+    <img class="raffle-poster-full" id="raffle-poster-full" alt="">
+  </dialog>
+  <dialog id="payment-dialog" aria-labelledby="payment-title">
+    <form method="dialog"><button class="close" aria-label="Cerrar" autofocus>×</button></form>
+    <h2 id="payment-title">Detalles de pago</h2>
+    <p>Usa los datos de la imagen para hacer tu depósito en Spin by OXXO.</p>
+    <img class="payment-image" src="./assets/spin-oxxo.jpeg" alt="Datos para depósitos en Spin by OXXO" loading="lazy">
+    <a class="button primary" id="payment-instagram" hidden>Contactar por Instagram <span aria-hidden="true">↗</span></a>
   </dialog>
 </body>
 </html>

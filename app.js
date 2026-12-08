@@ -26,6 +26,8 @@ function externalLink(link, url) {
 }
 
 const dialog = byId('details');
+const paymentDialog = byId('payment-dialog');
+const rafflePosterDialog = byId('raffle-poster-dialog');
 
 function detailButton(label, item, category, meta, linkLabel, pending) {
   const button = element('button', 'text-button', label);
@@ -70,40 +72,183 @@ const upcoming = events.filter((item) => !item.date || (item.endDate ?? item.dat
     (first.time ?? '').localeCompare(second.time ?? ''));
 
 const posters = new Map([['curtain', '✦'], ['improv', '✷'], ['stories', '✺']]);
+
+function eventPoster(item) {
+  const style = posters.has(item.poster) ? item.poster : 'curtain';
+  const poster = element('div', 'poster ' + style);
+  if (item.posterImage) {
+    poster.className = 'poster poster-photo';
+    const image = element('img');
+    image.src = item.posterImage;
+    image.alt = 'Cartel de ' + item.title;
+    poster.append(image);
+  } else {
+    poster.setAttribute('aria-hidden', 'true');
+    poster.append(element('b', '', posters.get(style)));
+  }
+  return poster;
+}
+
+function eventMeta(item, formatter) {
+  const start = item.date ? new Date(item.date + 'T00:00:00Z') : null;
+  const end = item.endDate ? new Date(item.endDate + 'T00:00:00Z') : start;
+  const date = start ? formatter.formatRange(start, end) : 'Fecha por anunciar';
+  return [date, item.time, item.venue].filter(Boolean).join(' · ');
+}
+
+function eventCategory(item) {
+  return item.demo ? item.category + ' · Ejemplo' : item.category;
+}
+
+function eventDetails(item, meta) {
+  return detailButton('Ver detalles ↗', item, item.category, meta,
+    item.linkLabel ?? 'Ver boletos',
+    item.pending ?? 'La información sobre boletos se anunciará aquí.');
+}
+
 byId('agenda-note').hidden = !upcoming.some((item) => item.demo);
 
 if (upcoming.length) {
   const cards = upcoming.map((item) => {
-    const date = item.date ? new Date(item.date + 'T00:00:00Z') : null;
-    const endDate = item.endDate ? new Date(item.endDate + 'T00:00:00Z') : date;
-    const style = posters.has(item.poster) ? item.poster : 'curtain';
     const card = element('article', 'event-card');
-    const poster = element('div', 'poster ' + style);
-    if (item.posterImage) {
-      poster.className = 'poster poster-photo';
-      const image = element('img');
-      image.src = item.posterImage;
-      image.alt = 'Cartel de ' + item.title;
-      poster.append(image);
-    } else {
-      poster.setAttribute('aria-hidden', 'true');
-      poster.append(element('b', '', posters.get(style)));
-    }
     const body = element('div', 'event-body');
-    const meta = [date ? shortDate.formatRange(date, endDate) : 'Fecha por anunciar', item.time, item.venue].filter(Boolean).join(' · ');
-    const fullMeta = [date ? longDate.formatRange(date, endDate) : 'Fecha por anunciar', item.time, item.venue].filter(Boolean).join(' · ');
     body.append(
-      element('p', 'eyebrow', item.demo ? item.category + ' · Ejemplo' : item.category),
+      element('p', 'eyebrow', eventCategory(item)),
       element('h3', '', item.title),
-      element('p', 'event-meta', meta),
-      detailButton('Ver detalles ↗', item, item.category, fullMeta,
-        item.linkLabel ?? 'Ver boletos',
-        item.pending ?? 'La información sobre boletos se anunciará aquí.')
+      element('p', 'event-meta', eventMeta(item, shortDate)),
+      eventDetails(item, eventMeta(item, longDate))
     );
-    card.append(poster, body);
+    card.append(eventPoster(item), body);
     return card;
   });
   byId('event-list').replaceChildren(...cards);
+}
+
+const activeRaffle = raffles.find((item) => !item.date || (item.endDate ?? item.date) >= todayKey);
+const featured = [...upcoming];
+if (activeRaffle) {
+  featured.push({
+    ...activeRaffle,
+    category: 'Rifa',
+    poster: activeRaffle.poster ?? 'stories',
+    linkLabel: activeRaffle.linkLabel ?? 'Consultar participación',
+    pending: activeRaffle.pending ?? 'La información para participar se anunciará aquí.'
+  });
+}
+
+function rafflePosterButton(item, className, preview) {
+  const button = element('button', className, preview ? '' : 'Ver cartel completo ↗');
+  button.type = 'button';
+  button.setAttribute('aria-haspopup', 'dialog');
+  if (preview) {
+    button.setAttribute('aria-label', 'Ver cartel completo de ' + item.title);
+    const image = element('img');
+    image.src = item.posterImage;
+    image.alt = '';
+    button.append(image, element('span', 'raffle-poster-label', 'Ver cartel completo ↗'));
+  }
+  button.addEventListener('click', () => {
+    byId('raffle-poster-title').textContent = item.title;
+    const image = byId('raffle-poster-full');
+    image.src = item.posterImage;
+    image.alt = 'Cartel de la rifa ' + item.title;
+    rafflePosterDialog.showModal();
+  });
+  return button;
+}
+
+if (featured.length) {
+  const carousel = byId('featured');
+  const viewport = byId('carousel-slide');
+  const dots = byId('carousel-dots');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canRotate = featured.length > 1;
+  let position = 0;
+  let timer;
+  let swipeStart;
+  const buttons = canRotate ? featured.map((item, index) => {
+    const button = element('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', item.title);
+    button.setAttribute('aria-controls', viewport.id);
+    button.addEventListener('click', () => {
+      stopRotation();
+      if (index !== position) showSlide(index);
+    });
+    return button;
+  }) : [];
+
+  function showSlide(index, direction = Math.sign(index - position)) {
+    position = index;
+    const item = featured[position];
+    const count = (position + 1) + ' / ' + featured.length;
+    const slide = element('div', 'featured-slide');
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'diapositiva');
+    slide.setAttribute('aria-label', count);
+    if (direction) slide.dataset.direction = direction < 0 ? 'previous' : 'next';
+
+    const copy = element('div', 'featured-copy');
+    const details = item.category === 'Rifa' && item.posterImage
+      ? rafflePosterButton(item)
+      : eventDetails(item, item.meta ?? eventMeta(item, longDate));
+    details.className = 'button primary';
+    copy.append(
+      element('p', 'eyebrow', eventCategory(item)),
+      element('h2', '', item.title),
+      element('p', 'featured-meta', item.meta ?? eventMeta(item, longDate))
+    );
+    if (item.description) copy.append(element('p', 'featured-description', item.description));
+    copy.append(details);
+    slide.append(copy, eventPoster(item));
+    buttons.forEach((button, i) => {
+      if (i === position) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+    viewport.replaceChildren(slide);
+  }
+
+  function stopRotation() {
+    clearInterval(timer);
+    viewport.setAttribute('aria-live', 'polite');
+  }
+
+  showSlide(0);
+  if (canRotate) {
+    dots.replaceChildren(...buttons);
+    dots.hidden = false;
+    viewport.addEventListener('pointerdown', (event) => {
+      if (event.isPrimary && event.pointerType === 'touch') {
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      }
+    });
+    viewport.addEventListener('pointercancel', (event) => {
+      if (swipeStart?.id === event.pointerId) swipeStart = undefined;
+    });
+    viewport.addEventListener('pointerup', (event) => {
+      if (swipeStart?.id !== event.pointerId) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = event.clientY - swipeStart.y;
+      swipeStart = undefined;
+      if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+      const direction = dx < 0 ? 1 : -1;
+      stopRotation();
+      showSlide((position + direction + featured.length) % featured.length, direction);
+    });
+    if (!reducedMotion.matches) {
+      timer = setInterval(() => {
+        if (!swipeStart && !document.hidden && !document.querySelector('dialog[open]') &&
+            !carousel.matches(':hover, :focus-within')) {
+          showSlide((position + 1) % featured.length, 1);
+        }
+      }, 7000);
+    } else {
+      stopRotation();
+    }
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) stopRotation();
+    });
+  }
 }
 
 const videoFrames = videos.flatMap((item) => {
@@ -129,6 +274,13 @@ function renderSupport(id, items, category, linkLabel, pending) {
   byId(id).replaceChildren(...items.map((item) => {
     const row = element('div', 'support-row');
     const button = detailButton(item.title + ' ↗', item, category, item.meta, linkLabel, pending);
+    if (item.image) {
+      const image = element('img', 'merch-image');
+      image.src = item.image;
+      image.alt = item.title;
+      image.loading = 'lazy';
+      row.append(image);
+    }
     row.append(button);
     if (item.demo) row.append(element('small', '', 'Ejemplo'));
     return row;
@@ -137,8 +289,25 @@ function renderSupport(id, items, category, linkLabel, pending) {
 
 renderSupport('merch-list', merchandise, 'Mercancía', 'Ver pedido',
   'La información para hacer pedidos se anunciará aquí.');
-renderSupport('raffle-list', raffles, 'Rifa', 'Consultar participación',
-  'La información para participar se anunciará aquí.');
+if (activeRaffle) {
+  const card = byId('current-raffle');
+  card.replaceChildren(element('h4', 'raffle-name', activeRaffle.title));
+  if (activeRaffle.description) card.append(element('p', '', activeRaffle.description));
+  if (activeRaffle.posterImage) {
+    card.append(rafflePosterButton(activeRaffle, 'raffle-poster-preview', true));
+  } else {
+    card.append(detailButton('Ver detalles ↗', activeRaffle, 'Rifa', activeRaffle.meta,
+      'Consultar participación', 'La información para participar se anunciará aquí.'));
+  }
+}
+
+byId('payment-button').addEventListener('click', () => paymentDialog.showModal());
+const paymentInstagram = httpsUrl(socials.Instagram);
+if (paymentInstagram) {
+  const link = byId('payment-instagram');
+  externalLink(link, paymentInstagram);
+  link.hidden = false;
+}
 
 const socialItems = Object.entries(socials).map(([name, value]) => {
   const url = httpsUrl(value);

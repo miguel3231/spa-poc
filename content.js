@@ -31,16 +31,16 @@ export const videos = [
 ];
 export const merchandise = [
   {
-    title: 'Camiseta Loa Teatro',
-    description: 'Camiseta del elenco con el nombre de la compañía.',
-    demo: true
+    title: 'Sudadera Loa Teatro',
+    description: 'Sudadera con el nombre de la compañía.',
+    image: './assets/loa-suadera.jpeg'
   }
 ];
 export const raffles = [
   {
-    title: 'Una noche de teatro',
-    description: 'Ejemplo de sorteo de dos entradas para una función.',
-    demo: true
+    title: 'Apoya a Loa',
+    description: 'Con tu boleto ayudas en la producción del siguiente musical.',
+    posterImage: './assets/rifa-1.jpeg'
   }
 ];
 
