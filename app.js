@@ -203,6 +203,14 @@ if (carouselItems.length) {
     return button;
   }) : [];
 
+  function adjacentPolaroid(offset, side) {
+    const item = carouselItems[(position + offset + carouselItems.length) % carouselItems.length];
+    const preview = element('div', 'featured-preview featured-preview--' + side);
+    preview.setAttribute('aria-hidden', 'true');
+    preview.append(eventPoster(item), element('p', '', item.title));
+    return preview;
+  }
+
   function showSlide(index, direction = Math.sign(index - position)) {
     position = index;
     const item = carouselItems[position];
@@ -217,9 +225,10 @@ if (carouselItems.length) {
     const details = item.category === 'Rifa' && item.posterImage
       ? rafflePosterButton(item)
       : eventDetails(item, item.meta ?? eventMeta(item, longDate));
-    details.className = 'button primary';
+    details.className = 'text-button';
+    const category = eventCategory(item);
+    if (category) copy.append(element('p', 'eyebrow', category));
     copy.append(
-      element('p', 'eyebrow', eventCategory(item)),
       element('h2', '', item.title),
       element('p', 'featured-meta', item.meta ?? eventMeta(item, longDate))
     );
@@ -227,12 +236,14 @@ if (carouselItems.length) {
     copy.append(details);
     const poster = eventPoster(item);
     if (item.product) poster.classList.add('featured-product-photo');
-    slide.append(copy, poster);
+    slide.append(poster, copy);
     buttons.forEach((button, i) => {
       if (i === position) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
     });
     viewport.replaceChildren(slide);
+    if (carouselItems.length > 2) viewport.prepend(adjacentPolaroid(-1, 'left'));
+    if (canRotate) viewport.append(adjacentPolaroid(1, 'right'));
   }
 
   function stopRotation() {
