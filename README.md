@@ -20,6 +20,8 @@ Edit `content.js` before launch:
 
 The site promotes the troupe. Orders and raffle participation take place on the linked external pages. Remove the items marked `demo: true` or replace them with confirmed content. Blank links and empty sections display a pending state.
 
+Set `carouselOrder` on an event or raffle in `content.js` to control its position in the carousel. Lower numbers appear first, followed by entries without a number. Set `hideFromCarousel: true` to keep an entry in its section while omitting it from the carousel.
+
 ## Publish on GitHub Pages
 
 Push the files to a public GitHub repository. In **Settings → Pages**, choose **Deploy from a branch**, the `main` branch, and `/(root)`. GitHub displays the live URL when deployment completes. Relative paths support the project's `/<repository>/` URL without configuration.

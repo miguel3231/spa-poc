@@ -9,13 +9,15 @@ export const merchandise = [sweatshirt];
 
 export const events = [
   {
-    title: 'Show sorpresa',
+    title: 'Producción 2027',
+    carouselOrder: 4,
     category: 'Teatro',
     poster: 'curtain',
     posterImage: 'https://images.squarespace-cdn.com/content/v1/565eff64e4b04e948f73ad71/1454194257762-0KSSTHMDCWDJPJVLY3AL/WEB.HEIGHTS.05+edit.jpg?format=1000w'
   },
   {
     title: 'Un Sueño de Navidad',
+    carouselOrder: 1,
     category: 'Teatro',
     poster: 'improv',
     posterImage: './assets/pastorela-poster.jpg',
@@ -26,9 +28,10 @@ export const events = [
     linkLabel: 'Ver evento en Facebook'
   },
   {
-    title: 'Pronto...',
-    category: '',
-    poster: 'stories',
+    title: 'Pop Divas',
+    category: 'Show',
+    carouselOrder: 3,
+    posterImage: './assets/pop-divas-clean.jpeg'
   }
 ];
 
@@ -38,6 +41,7 @@ export const videos = [
 export const raffles = [
   {
     title: 'Apoya a Loa',
+    carouselOrder: 2,
     description: 'Con tu boleto ayudas en la producción del siguiente musical.',
     posterImage: './assets/rifa-1.jpeg'
   }

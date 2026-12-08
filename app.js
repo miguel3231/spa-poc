@@ -73,14 +73,23 @@ const upcoming = events.filter((item) => !item.date || (item.endDate ?? item.dat
 
 const posters = new Map([['curtain', '✦'], ['improv', '✷'], ['stories', '✺']]);
 
-function eventPoster(item) {
+function eventPoster(item, allowZoom = false) {
   const style = posters.has(item.poster) ? item.poster : 'curtain';
-  const poster = element('div', 'poster ' + style);
+  const canZoom = allowZoom && Boolean(item.posterImage);
+  const poster = element(canZoom ? 'button' : 'div', 'poster ' + style);
   if (item.posterImage) {
     poster.className = 'poster poster-photo';
     const image = element('img');
+    const alt = 'Cartel de ' + item.title;
     image.src = item.posterImage;
-    image.alt = 'Cartel de ' + item.title;
+    image.alt = canZoom ? '' : alt;
+    if (canZoom) {
+      poster.type = 'button';
+      poster.classList.add('poster-zoom');
+      poster.setAttribute('aria-label', 'Ampliar cartel de ' + item.title);
+      poster.setAttribute('aria-haspopup', 'dialog');
+      poster.addEventListener('click', () => showFullImage(item.title, item.posterImage, alt));
+    }
     poster.append(image);
   } else {
     poster.setAttribute('aria-hidden', 'true');
@@ -118,7 +127,7 @@ if (upcoming.length) {
       element('p', 'event-meta', eventMeta(item, shortDate)),
       eventDetails(item, eventMeta(item, longDate))
     );
-    card.append(eventPoster(item), body);
+    card.append(eventPoster(item, true), body);
     return card;
   });
   byId('event-list').replaceChildren(...cards);
@@ -142,6 +151,10 @@ if (activeRaffle) {
     pending: activeRaffle.pending ?? 'La información para participar se anunciará aquí.'
   });
 }
+const carouselItems = featured
+  .filter((item) => !item.hideFromCarousel)
+  .sort((first, second) => (first.carouselOrder ?? Number.MAX_SAFE_INTEGER) -
+    (second.carouselOrder ?? Number.MAX_SAFE_INTEGER));
 
 function showFullImage(title, src, alt) {
   byId('image-dialog-title').textContent = title;
@@ -169,16 +182,16 @@ function rafflePosterButton(item, className, preview) {
   return button;
 }
 
-if (featured.length) {
+if (carouselItems.length) {
   const carousel = byId('featured');
   const viewport = byId('carousel-slide');
   const dots = byId('carousel-dots');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const canRotate = featured.length > 1;
+  const canRotate = carouselItems.length > 1;
   let position = 0;
   let timer;
   let swipeStart;
-  const buttons = canRotate ? featured.map((item, index) => {
+  const buttons = canRotate ? carouselItems.map((item, index) => {
     const button = element('button');
     button.type = 'button';
     button.setAttribute('aria-label', item.title);
@@ -192,8 +205,8 @@ if (featured.length) {
 
   function showSlide(index, direction = Math.sign(index - position)) {
     position = index;
-    const item = featured[position];
-    const count = (position + 1) + ' / ' + featured.length;
+    const item = carouselItems[position];
+    const count = (position + 1) + ' / ' + carouselItems.length;
     const slide = element('div', 'featured-slide');
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'diapositiva');
@@ -247,13 +260,13 @@ if (featured.length) {
       if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
       const direction = dx < 0 ? 1 : -1;
       stopRotation();
-      showSlide((position + direction + featured.length) % featured.length, direction);
+      showSlide((position + direction + carouselItems.length) % carouselItems.length, direction);
     });
     if (!reducedMotion.matches) {
       timer = setInterval(() => {
         if (!swipeStart && !document.hidden && !document.querySelector('dialog[open]') &&
             !carousel.matches(':hover, :focus-within')) {
-          showSlide((position + 1) % featured.length, 1);
+          showSlide((position + 1) % carouselItems.length, 1);
         }
       }, 7000);
     } else {
