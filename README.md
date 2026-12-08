@@ -1,6 +1,6 @@
-# POC Eventos
+# Loa Teatro
 
-A Spanish-language single-page promotional site for a local theater troupe. The site uses HTML, CSS and native JavaScript modules. All artwork is drawn with HTML and CSS.
+A Spanish-language single-page promotional site for a local theater troupe. Loa Teatro Con Causa is the section for merchandise and raffles. The site uses HTML, CSS and native JavaScript modules. All artwork is drawn with HTML and CSS.
 
 ## Preview
 
@@ -12,7 +12,7 @@ Edit `content.js` before launch:
 
 | Section | Fields |
 | --- | --- |
-| Cartelera | `title`, `category`, Optional fields include `date` (YYYY-MM-DD), `time` (HH:MM), `venue`, `description`, and `url` for event information. Leave the date blank to show “Fecha por anunciar.” Choose `curtain`, `improv`, or `stories` for `poster`. |
+| Cartelera | `title`, `category`. Optional fields include `date` (YYYY-MM-DD), `endDate` (the final day of a multi-day event), `time` (HH:MM), `venue`, `description`, and `url` for event information. Leave the date blank to show “Fecha por anunciar.” Choose `curtain`, `improv`, or `stories` for `poster`. |
 | Videos | Add an object such as `{ title: 'Ensayo general', youtubeId: 'YOUR_ID' }`. Use the eleven-character ID of an embeddable YouTube video. |
 | Mercancía | `title`, `description`, optional `meta` for price or availability, and `url` for an external order page. |
 | Rifas | `title`, `description`, optional `meta` for the drawing date, and `url` for external rules and participation. |

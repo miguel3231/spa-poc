@@ -3,15 +3,22 @@ export const events = [
   {
     title: 'Show sorpresa',
     category: 'Espectáculo',
-    poster: 'curtain'
+    poster: 'curtain',
+    posterImage: 'https://images.squarespace-cdn.com/content/v1/565eff64e4b04e948f73ad71/1454194257762-0KSSTHMDCWDJPJVLY3AL/WEB.HEIGHTS.05+edit.jpg?format=1000w'
   },
   {
-    title: 'Pastorela metalera',
+    title: 'Un Sueño de Navidad',
     category: 'Teatro',
-    poster: 'improv'
+    poster: 'improv',
+    posterImage: './assets/pastorela-poster.jpg',
+    date: '2026-12-17',
+    endDate: '2026-12-18',
+    venue: 'Mercado Cine Curto',
+    url: 'https://www.facebook.com/events/1676267397273880',
+    linkLabel: 'Ver evento en Facebook'
   },
   {
-    title: 'Venta de POC merch',
+    title: 'Venta de merch de Loa Teatro',
     category: 'Mercancía',
     poster: 'stories',
     linkLabel: 'Ver venta',
@@ -20,11 +27,11 @@ export const events = [
 ];
 
 export const videos = [
-  { title: 'Ver video en YouTube', youtubeId: 'oq9FlLVh6yg' }
+  { title: 'Ver video en YouTube', youtubeId: 'legwGlunrrg' }
 ];
 export const merchandise = [
   {
-    title: 'Camiseta POC Eventos',
+    title: 'Camiseta Loa Teatro',
     description: 'Camiseta del elenco con el nombre de la compañía.',
     demo: true
   }
@@ -38,7 +45,7 @@ export const raffles = [
 ];
 
 export const socials = {
-  Instagram: 'https://www.instagram.com/lin_manuel/?hl=en',
-  Facebook: 'https://www.facebook.com/LittleShopNYC/',
-  TikTok: ''
+  Instagram: 'https://www.instagram.com/loateatro/',
+  TikTok: 'https://www.tiktok.com/@loateatro',
+  Facebook: 'https://www.facebook.com/profile.php?id=61584849901008'
 };

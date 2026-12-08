@@ -64,7 +64,7 @@ const longDate = new Intl.DateTimeFormat('es-MX', {
 const today = new Date();
 const todayKey = [today.getFullYear(), today.getMonth() + 1, today.getDate()]
   .map((part) => String(part).padStart(2, '0')).join('-');
-const upcoming = events.filter((item) => !item.date || item.date >= todayKey)
+const upcoming = events.filter((item) => !item.date || (item.endDate ?? item.date) >= todayKey)
   .sort((first, second) => Number(!first.date) - Number(!second.date) ||
     (first.date ?? '').localeCompare(second.date ?? '') ||
     (first.time ?? '').localeCompare(second.time ?? ''));
@@ -75,14 +75,23 @@ byId('agenda-note').hidden = !upcoming.some((item) => item.demo);
 if (upcoming.length) {
   const cards = upcoming.map((item) => {
     const date = item.date ? new Date(item.date + 'T00:00:00Z') : null;
+    const endDate = item.endDate ? new Date(item.endDate + 'T00:00:00Z') : date;
     const style = posters.has(item.poster) ? item.poster : 'curtain';
     const card = element('article', 'event-card');
     const poster = element('div', 'poster ' + style);
-    poster.setAttribute('aria-hidden', 'true');
-    poster.append(element('b', '', posters.get(style)));
+    if (item.posterImage) {
+      poster.className = 'poster poster-photo';
+      const image = element('img');
+      image.src = item.posterImage;
+      image.alt = 'Cartel de ' + item.title;
+      poster.append(image);
+    } else {
+      poster.setAttribute('aria-hidden', 'true');
+      poster.append(element('b', '', posters.get(style)));
+    }
     const body = element('div', 'event-body');
-    const meta = [date ? shortDate.format(date) : 'Fecha por anunciar', item.time, item.venue].filter(Boolean).join(' · ');
-    const fullMeta = [date ? longDate.format(date) : 'Fecha por anunciar', item.time, item.venue].filter(Boolean).join(' · ');
+    const meta = [date ? shortDate.formatRange(date, endDate) : 'Fecha por anunciar', item.time, item.venue].filter(Boolean).join(' · ');
+    const fullMeta = [date ? longDate.formatRange(date, endDate) : 'Fecha por anunciar', item.time, item.venue].filter(Boolean).join(' · ');
     body.append(
       element('p', 'eyebrow', item.demo ? item.category + ' · Ejemplo' : item.category),
       element('h3', '', item.title),
@@ -135,8 +144,9 @@ const socialItems = Object.entries(socials).map(([name, value]) => {
   const url = httpsUrl(value);
   const item = element('li');
   const control = element(url ? 'a' : 'div', 'social-card');
-  const logo = element('span', 'social-logo social-logo--' + name.toLowerCase());
-  logo.setAttribute('aria-hidden', 'true');
+  const logo = element('img', 'social-logo');
+  logo.src = './assets/' + name.toLowerCase() + '-logo.png';
+  logo.alt = '';
   const status = element('span', 'social-status', url ? '↗' : 'Próximamente');
   if (url) status.setAttribute('aria-hidden', 'true');
   control.append(logo, element('span', 'social-name', name), status);

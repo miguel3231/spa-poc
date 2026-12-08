@@ -24,6 +24,7 @@ button { font: inherit; }
 .header { border-bottom: 1px solid #ffffff14; background: #112238; }
 .header-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 1.6rem/1 var(--display); letter-spacing: .025em; white-space: nowrap; }
+.brand-logo { display: block; width: 56px; height: auto; border-radius: 8px; }
 .brand-mark { color: var(--accent); font: 1.8rem/1 var(--body); }
 .brand-secondary { font-weight: 600; }
 nav { display: flex; gap: clamp(14px, 3vw, 42px); }
@@ -53,10 +54,7 @@ h1 em { color: var(--accent); font-style: normal; }
 .stage-opening i { position: absolute; display: block; }
 .beam { inset: 0; clip-path: polygon(51% 0, 57% 0, 84% 89%, 21% 89%); background: linear-gradient(180deg, #ffe6b5bb, #f7d79d35 77%, #f7d79d08); }
 .stage-floor { bottom: 4%; left: 14%; right: 14%; height: 18%; background: radial-gradient(ellipse, #f7d9a7b0, #f7d9a735 37%, transparent 69%); }
-.drape { top: 0; bottom: 0; width: 39%; background: repeating-linear-gradient(100deg, #0c1c35 0%, #244d7d 12%, #527faf 19%, #18385d 27%); }
-.drape.left { left: 0; clip-path: polygon(0 0, 100% 0, 85% 29%, 65% 47%, 43% 61%, 33% 67%, 51% 77%, 59% 100%, 0 100%); }
-.drape.right { right: 0; transform: scaleX(-1); clip-path: polygon(0 0, 100% 0, 85% 29%, 65% 47%, 43% 61%, 33% 67%, 51% 77%, 59% 100%, 0 100%); }
-.valance { inset: 0 0 auto; height: 24%; background: linear-gradient(180deg, #101f36, #456d9a 62%, #112744); clip-path: ellipse(65% 80% at 50% 0); }
+.stage-logo { position: absolute; top: 53%; left: 50%; width: 38%; height: auto; max-height: 62%; object-fit: contain; transform: translate(-50%, -50%); filter: drop-shadow(0 5px 14px #091828a8); }
 .stage-star { position: absolute; top: -1.05rem; left: calc(50% - .58rem); color: var(--accent); font-size: 1.75rem; line-height: 1; }
 
 .section { padding-block: 68px 76px; }
@@ -86,6 +84,7 @@ h2 { font-size: clamp(3rem, 6.1vw, 5.4rem); font-weight: 800; line-height: .85; 
 .poster.stories { background: #5281ab; color: #fff0d3; }
 .stories::before { width: 52%; aspect-ratio: 1; border: 1px solid #fff0d377; border-radius: 50%; box-shadow: 0 0 0 15px #fff0d32b, 0 0 0 29px #fff0d317; }
 .poster b { font: 500 5.1rem/1 Georgia, serif; }
+.poster-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .event-body { padding: 18px; }
 .event-body .eyebrow { font-size: .64rem; margin-bottom: 6px; }
 .event-body h3, .support-card h3 { font-size: 2rem; line-height: 1.02; }
@@ -163,39 +162,4 @@ dialog p:not(.eyebrow) { color: var(--muted); line-height: 1.55; }
 
 .social-name { grid-column: 2; }
 .social-card:not([href]) .social-status { grid-column: 2 / -1; margin-top: -5px; }
-.social-logo {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  aspect-ratio: 1;
-  border-radius: 11px;
-  color: #fff;
-}
-.social-logo--instagram::before { content: ''; width: 20px; aspect-ratio: 1; border: 2px solid; border-radius: 7px; }
-.social-logo--instagram::after { content: ''; position: absolute; width: 8px; aspect-ratio: 1; border: 2px solid; border-radius: 50%; }
-.social-logo--instagram { background: radial-gradient(circle at 66% 34%, #fff 1.3px, transparent 1.8px), radial-gradient(circle at 28% 105%, #ffd367, #ed5264 46%, #ac43a2 72%, #6455ce); }
-.social-logo--facebook { background: #0866ff; }
-.social-logo--facebook::before { content: 'f'; font: 700 38px/1 Arial, sans-serif; transform: translateY(5px); }
-.social-logo--tiktok { background: #10141c; }
-.social-logo--tiktok::before, .social-logo--tiktok::after {
-  content: '';
-  position: absolute;
-  filter: drop-shadow(-1px 0 #25f4ee) drop-shadow(1px 1px #fe2c55);
-}
-.social-logo--tiktok::before {
-  width: 11px;
-  height: 11px;
-  left: 10px;
-  bottom: 9px;
-  border: 3px solid;
-  border-radius: 50%;
-}
-.social-logo--tiktok::after {
-  width: 13px;
-  height: 21px;
-  left: 18px;
-  top: 8px;
-  background: currentColor;
-  clip-path: polygon(0 0, 32% 0, 42% 18%, 64% 31%, 100% 35%, 100% 53%, 61% 49%, 32% 37%, 32% 100%, 0 100%);
-}
+.social-logo { display: block; width: 42px; height: 42px; object-fit: contain; }
