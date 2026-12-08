@@ -298,18 +298,72 @@ if (videoFrames.length) byId('video-list').replaceChildren(...videoFrames);
 
 if (merchandise.length) {
   byId('merch-list').replaceChildren(...merchandise.map((item) => {
-    if (!item.image) return element('p', 'merch-product', item.title);
-    const button = element('button', 'merch-product merch-image-button');
+    const photos = [...(item.gallery ?? [])];
+    if (item.image) photos.push({ src: item.image, title: item.title });
+    if (!photos.length) return element('p', 'merch-product', item.title);
+
+    const product = element('div', 'merch-product');
+    const button = element('button', 'merch-image-button');
     button.type = 'button';
-    button.setAttribute('aria-label', 'Ampliar foto de ' + item.title);
     button.setAttribute('aria-haspopup', 'dialog');
-    const image = element('img', 'merch-image');
-    image.src = item.image;
-    image.alt = '';
-    image.loading = 'lazy';
-    button.append(image);
-    button.addEventListener('click', () => showFullImage(item.title, item.image, item.title));
-    return button;
+    product.append(button);
+
+    const images = photos.map((photo) => {
+      const image = element('img', 'merch-image');
+      image.src = photo.src;
+      image.alt = '';
+      button.append(image);
+      return image;
+    });
+    let position = 0;
+    let timer;
+    const dots = photos.length > 1 ? photos.map((photo, index) => {
+      const dot = element('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', photo.title);
+      dot.addEventListener('click', () => {
+        clearInterval(timer);
+        showPhoto(index);
+      });
+      return dot;
+    }) : [];
+
+    function showPhoto(index) {
+      position = index;
+      button.setAttribute('aria-label', 'Ampliar foto: ' + photos[index].title);
+      images.forEach((image, i) => { image.hidden = i !== index; });
+      dots.forEach((dot, i) => {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+
+    button.addEventListener('click', () => {
+      const photo = photos[position];
+      showFullImage(photo.title, photo.src, photo.title);
+    });
+    showPhoto(0);
+    if (dots.length) {
+      product.classList.add('merch-gallery');
+      const navigation = element('div', 'carousel-dots');
+      navigation.setAttribute('role', 'group');
+      navigation.setAttribute('aria-label', 'Fotos de mercancía');
+      navigation.append(...dots);
+      product.append(navigation);
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!reducedMotion.matches) {
+        timer = setInterval(() => {
+          if (!document.hidden && !document.querySelector('dialog[open]') &&
+              !product.matches(':hover, :focus-within')) {
+            showPhoto((position + 1) % photos.length);
+          }
+        }, 5000);
+        reducedMotion.addEventListener('change', () => {
+          if (reducedMotion.matches) clearInterval(timer);
+        });
+      }
+    }
+    return product;
   }));
 }
 

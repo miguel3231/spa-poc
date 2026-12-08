@@ -1,8 +1,13 @@
 // Remove the example records before launch. Add only confirmed dates and links.
 const sweatshirt = {
-  title: 'Sudadera Loa Teatro',
+  title: 'Loa Sudadera',
   description: 'Sudadera con el nombre de la compañía.',
-  image: './assets/loa-suadera.jpeg'
+  image: './assets/loa-suadera.jpeg',
+  gallery: [
+    { src: './assets/loa-camisa.jpeg', title: 'Loa Camisa' },
+    { src: './assets/loa-camisa-promo.jpeg', title: 'Loa Camisa' },
+    { src: './assets/loa-camisa-promo-2.jpeg', title: 'Loa Camisa' }
+  ]
 };
 
 export const merchandise = [sweatshirt];
