@@ -7,7 +7,7 @@
   --accent: #eed1a1;
   --line: #46617c;
   --display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
-  --handwritten: "Dancing Script", "Segoe Script", cursive;
+  --handwritten: Caveat, "Segoe Print", cursive;
   --body: "DM Sans", system-ui, sans-serif;
 }
 
@@ -57,7 +57,7 @@ nav a:hover, .header-social, .footer-bottom a:hover { color: var(--accent); }
 .featured-copy { padding: 16px 5px 5px; }
 .featured-copy .eyebrow { margin-bottom: 6px; font-size: .65rem; }
 .featured-copy h2 { font: 700 clamp(1.45rem, 3vw, 1.95rem)/1.12 var(--handwritten); overflow-wrap: anywhere; }
-.featured-meta, .featured-description { margin: 8px 0; font-size: .76rem; line-height: 1.45; }
+.featured-meta, .featured-description { margin: 8px 0; font: 500 1rem/1.2 var(--handwritten); }
 .featured-meta { font-weight: 700; }
 .featured-description { color: #475b70; }
 .featured-copy .text-button { font-size: .76rem; }
